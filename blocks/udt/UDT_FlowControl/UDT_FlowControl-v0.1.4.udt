@@ -1,15 +1,23 @@
 ﻿TYPE "UDT_FlowControl"
+TITLE = UDT_FlowControl | vyen
 VERSION : 0.1
+//作者    vyen
+//仓库    https://github.com/Vyenkor/TIA-Portal-SiemensLibrary
+//许可    Notification-Required Source License v1.0
+//条款    https://github.com/Vyenkor/TIA-Portal-SiemensLibrary/blob/main/LICENSE
+//使用前须书面通知作者，发出完整通知后即可使用，无须等待批准。
+//分发时保留版权声明和许可全文或链接，并说明重大修改。
+//Copyright (c) 2026 Vyenkor. All rights reserved.
    STRUCT
       UDT_FlowControl : Struct
-         i_x使能 : Bool := true;
+         i_x使能 : Bool := TRUE;
          i_x启动请求 : Bool;
          i_x停止请求 : Bool;
          i_x暂停请求 : Bool;
          i_x复位请求 : Bool;
          i_x中止请求 : Bool;
-         i_x允许启动 : Bool := true;
-         i_x联锁正常 : Bool := true;
+         i_x允许启动 : Bool := TRUE;
+         i_x联锁正常 : Bool := TRUE;
          o_x就绪 : Bool;
          o_x运行中 : Bool;
          o_x_已完成 : Bool;

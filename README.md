@@ -4,6 +4,26 @@ A Siemens TIA Portal V21 library collection for reusable PLC control blocks.
 
 This repository keeps ready-to-import TIA library archives, expanded global libraries, XML block exports, and UDT source files for review and version tracking.
 
+## 作者与许可
+
+**作者**　vyen　·　[GitHub 仓库](https://github.com/Vyenkor/TIA-Portal-SiemensLibrary)　·　[Notification-Required Source License v1.0](LICENSE)
+
+使用自研库前，请按 [LICENSE 第 3 条](LICENSE) 书面通知作者。可通过 [GitHub Issue](https://github.com/Vyenkor/TIA-Portal-SiemensLibrary/issues/new) 提交完整通知，发出后即可使用，无须等待批准。分发时保留版权声明和许可全文或链接，并说明重大修改。第三方库遵循各自条款。
+
+Copyright (c) 2026 Vyenkor. All rights reserved.
+
+### 在博途中查看
+
+打开 FB 的块属性查看作者 `vyen`，展开块注释查看仓库地址和许可链接。UDT 的标题和注释也包含署名。下表列出已加署名的当前版本，历史版本保持原样。
+
+| 全局库 | 署名范围 | 博途 V21 离线编译通过的 CPU |
+|---|---|---|
+| [FlowControl v0.1.4](archives/FlowControl/FlowControl-v0.1.4.zal21) | FB2100、FB2101、UDT_FlowControl | 1214C V4.6、1214C G2 V1.0、1511-1 PN V2.9 |
+| [MotionControl v0.1.1](archives/MotionControl/MotionControl-v0.1.1.zal21) | FB2102，另附 [UDT_MotionControl 源文件](blocks/udt/UDT_MotionControl/UDT_MotionControl-v0.1.1.udt) | 1214C V4.6（FB2102） |
+| [SingleSolCyl](archives/SingleSolCyl/SingleSolCyl.zal21) | FB2103、FB2104 | 1214C V4.6、1214C G2 V1.0、1511-1 PN V2.9 |
+
+MotionControl 原版在本次测试的 S7-1500 上有 10 个编译错误，涉及轴状态字段和 LReal 到 Real 的转换。此次保留原有逻辑。独立的 UDT_MotionControl 仅更新源文件头，未纳入归档编译。
+
 ## FlowControl v0.1.4
 
 [Download the V21 library](archives/FlowControl/FlowControl-v0.1.4.zal21) · [升级说明与引脚表](docs/FlowControl-v0.1.4.md) · [更新记录](CHANGELOG.md)
@@ -22,6 +42,8 @@ FlowControl chains sequential processes using a one-scan completion pulse. Versi
 | FlowControl_SCL · FB2101 | 用 SCL 维护控制逻辑，用梯形图维护工艺步序 | [SCL XML](blocks/xml/FlowControl/FlowControl_SCL-v0.1.4.xml) |
 
 **中断诊断**　两个 FB 均新增 `中断步`（Int），对应 UDT 末尾的 `o_i中断步`。运行中停止、中止或联锁断开时记录原步号。复位清零，下次中断更新。例如在第 2 步停止后，当前步为 0，中断步为 2。新启动仍从第 1 步开始。
+
+**中止行为变化**　v0.1.3 的中止和复位共用清除逻辑。v0.1.4 中止时当前步归零，故障、故障代码和中断步保留。若有故障，撤销中止并复位后才能再次启动。
 
 **升级与验证**　v0.1.3 的原有输入、输出和 UDT 成员顺序保留。更新实例 DB 后请重新编译，并核对使用固定地址的变量和数组步长。从归档还原后，S7-1200、S7-1200 G2、S7-1500 的 PLC 软件均编译通过，错误和警告均为 0。未做 PLCSIM 或实机验证。
 

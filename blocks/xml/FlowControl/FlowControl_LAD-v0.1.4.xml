@@ -2,7 +2,7 @@
 <Document>
   <Engineering version="V21" />
   <DocumentInfo>
-    <Created>2026-12-23T03:16:33.5832767Z</Created>
+    <Created>2026-12-23T03:32:27.5136417Z</Created>
     <ExportSetting>None</ExportSetting>
     <InstalledProducts>
       <Product>
@@ -50,6 +50,7 @@
   <SW.Blocks.FB ID="0">
     <AttributeList>
       <AutoNumber>false</AutoNumber>
+      <HeaderAuthor>vyen</HeaderAuthor>
       <Interface>
         <Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
           <Section Name="Input">
@@ -185,7 +186,13 @@
           <MultilingualTextItem ID="2" CompositionName="Items">
             <AttributeList>
               <Culture>zh-CN</Culture>
-              <Text />
+              <Text>作者    vyen
+仓库    https://github.com/Vyenkor/TIA-Portal-SiemensLibrary
+许可    Notification-Required Source License v1.0
+条款    https://github.com/Vyenkor/TIA-Portal-SiemensLibrary/blob/main/LICENSE
+使用前须书面通知作者，发出完整通知后即可使用，无须等待批准。
+分发时保留版权声明和许可全文或链接，并说明重大修改。
+Copyright (c) 2026 Vyenkor. All rights reserved.</Text>
             </AttributeList>
           </MultilingualTextItem>
         </ObjectList>
@@ -1801,7 +1808,7 @@
           <MultilingualTextItem ID="4A" CompositionName="Items">
             <AttributeList>
               <Culture>zh-CN</Culture>
-              <Text />
+              <Text>FlowControl_LAD | vyen</Text>
             </AttributeList>
           </MultilingualTextItem>
         </ObjectList>

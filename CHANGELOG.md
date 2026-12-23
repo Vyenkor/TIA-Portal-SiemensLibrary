@@ -1,5 +1,11 @@
 # Changelog
 
+## Author and license notices
+
+- Added author `vyen`, the repository URL, and a link to the existing [Notification-Required Source License v1.0](LICENSE) to the current five FBs and two UDT sources. No change to the license terms or control logic in this update.
+- Rebuilt the three V21 archives, their expanded libraries and the FlowControl integration package. The Siemens files are unchanged.
+- Verified the restored FBs and XML imports in TIA Portal V21. See the [CPU test matrix](README.md#在博途中查看) for target details. The separate MotionControl UDT source was checked for an unchanged structure.
+
 ## FlowControl and PackML integration
 
 - Added a [combined package](integrations/FlowControl-PackML/FlowControl-v0.1.4-PackML.zip) with FlowControl v0.1.4 and Siemens LPMLV2022 V1.0.0. All nine original Siemens files were verified byte for byte.

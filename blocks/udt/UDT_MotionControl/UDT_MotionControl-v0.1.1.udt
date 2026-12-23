@@ -1,5 +1,13 @@
 ﻿TYPE "UDT_MotionControl"
+TITLE = UDT_MotionControl | vyen
 VERSION : 0.1
+//作者    vyen
+//仓库    https://github.com/Vyenkor/TIA-Portal-SiemensLibrary
+//许可    Notification-Required Source License v1.0
+//条款    https://github.com/Vyenkor/TIA-Portal-SiemensLibrary/blob/main/LICENSE
+//使用前须书面通知作者，发出完整通知后即可使用，无须等待批准。
+//分发时保留版权声明和许可全文或链接，并说明重大修改。
+//Copyright (c) 2026 Vyenkor. All rights reserved.
    STRUCT
       UDT_MotionControl : Struct
          Exe_MC_Reset : Bool;
