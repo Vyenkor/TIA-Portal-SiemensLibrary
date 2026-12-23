@@ -1,5 +1,25 @@
 # Changelog
 
+## FlowControl v0.1.4
+
+[Global library](archives/FlowControl/FlowControl-v0.1.4.zal21) · [Migration guide and test record](docs/FlowControl-v0.1.4.md)
+
+### Added
+
+- Both FB2100 (LAD) and FB2101 (SCL with LAD steps) report the last interrupted step through `中断步` (Int). The matching field `o_i中断步` is appended to the original 15 UDT members.
+- A stop, abort or interlock loss during a running sequence records the step. Reset clears it. A new start still begins at step 1.
+
+### Fixed
+
+- Stopping a paused sequence clears the pause indication in both variants. Abort preserves the existing fault and fault code.
+- The interface documentation now describes `完成` as a one-scan pulse. It can trigger another instance when that instance is ready.
+
+### Compatibility and verification
+
+- Keep all eight inputs, rising-edge start, automatic resume when pause is released, and direct MOVE to `当前步`. No completion acknowledgement is required.
+- Recompile instance DBs and check any fixed offsets and array strides after updating the UDT.
+- Restored the V21 archive and compiled the two FBs and UDT with zero errors and warnings on S7-1200, S7-1200 G2 and S7-1500. Offline logic checks included 100 cycles per instance in a two-instance chain. No PLCSIM or hardware run was performed.
+
 ## 2026-07-12
 
 - Reorganized archives, block exports, UDTs, and expanded libraries into per-library folders.

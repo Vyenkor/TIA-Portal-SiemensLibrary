@@ -4,6 +4,27 @@ A Siemens TIA Portal V21 library collection for reusable PLC control blocks.
 
 This repository keeps ready-to-import TIA library archives, expanded global libraries, XML block exports, and UDT source files for review and version tracking.
 
+## FlowControl v0.1.4
+
+[Download the V21 library](archives/FlowControl/FlowControl-v0.1.4.zal21) · [升级说明与引脚表](docs/FlowControl-v0.1.4.md) · [更新记录](CHANGELOG.md)
+
+FlowControl chains sequential processes using a one-scan completion pulse. Version 0.1.4 adds the interrupted step as the only new output. All eight inputs are unchanged.
+
+### 快速使用
+
+1. 在博途 V21 中还原全局库，将 [UDT_FlowControl](blocks/udt/UDT_FlowControl/UDT_FlowControl-v0.1.4.udt) 和下表中任一 FB 复制到项目。每个流程分配独立实例。
+2. 将流程 A 的 `完成` 接到流程 B 的 `启动`，每个周期先调用 A 再调用 B。B 只在收到上升沿且启动条件满足时启动。若当时 `启动允许` 为假，这一拍不会缓存。
+3. 用 MOVE 直接更新 `当前步`。暂停时保留步号，撤销暂停后继续。正常完成后给新的启动上升沿即可重跑，无需复位或完成确认。
+
+| 程序块 | 适用场景 | 导出文件 |
+|---|---|---|
+| FlowControl_LAD · FB2100 | 用梯形图维护控制逻辑和工艺步序 | [LAD XML](blocks/xml/FlowControl/FlowControl_LAD-v0.1.4.xml) |
+| FlowControl_SCL · FB2101 | 用 SCL 维护控制逻辑，用梯形图维护工艺步序 | [SCL XML](blocks/xml/FlowControl/FlowControl_SCL-v0.1.4.xml) |
+
+**中断诊断**　两个 FB 均新增 `中断步`（Int），对应 UDT 末尾的 `o_i中断步`。运行中停止、中止或联锁断开时记录原步号。复位清零，下次中断更新。例如在第 2 步停止后，当前步为 0，中断步为 2。新启动仍从第 1 步开始。
+
+**升级与验证**　v0.1.3 的原有输入、输出和 UDT 成员顺序保留。更新实例 DB 后请重新编译，并核对使用固定地址的变量和数组步长。从归档还原后，S7-1200、S7-1200 G2、S7-1500 的 PLC 软件均编译通过，错误和警告均为 0。未做 PLCSIM 或实机验证。
+
 ## Contents
 
 ```text
@@ -13,6 +34,7 @@ archives/
     FlowControl-v0.1.1.zal21
     FlowControl-v0.1.2.zal21
     FlowControl-v0.1.3.zal21
+    FlowControl-v0.1.4.zal21
   MotionControl/
     MotionControl.zal21
     MotionControl-v0.1.1.zal21
@@ -34,6 +56,7 @@ libraries/
     FlowControl-v0.1.1/
     FlowControl-v0.1.2/
     FlowControl-v0.1.3/
+    FlowControl-v0.1.4/
   MotionControl/
     MotionControl/
     MotionControl-v0.1.1/
@@ -73,7 +96,7 @@ PLC data type source files used by the libraries.
 ## Notes
 
 - The libraries are intended for TIA Portal V21.
-- `FlowControl` now includes base, `v0.1.1`, `v0.1.2`, and `v0.1.3` exports.
+- `FlowControl` now includes base, `v0.1.1`, `v0.1.2`, `v0.1.3`, and [`v0.1.4`](docs/FlowControl-v0.1.4.md) exports.
 - `MotionControl` now includes base and `v0.1.1` exports.
 - `SingleSolCyl` has archive, expanded library, and LAD/SCL XML block exports.
 - Keep XML exports in Git for easier diff and review.

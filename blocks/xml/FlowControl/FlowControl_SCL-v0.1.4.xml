@@ -1,0 +1,1148 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V21" />
+  <DocumentInfo>
+    <Created>2026-12-23T03:16:34.2836482Z</Created>
+    <ExportSetting>None</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V21</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>SINAMICS Startdrive Advanced</DisplayName>
+        <DisplayVersion>V21</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G110M, G120, G120C, G120D, G120P, G115D</DisplayName>
+        <DisplayVersion>V21</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>SINAMICS Startdrive G130, G150, S120, S150, G200, G220, S200, S210, S220, Innomotics MVD</DisplayName>
+        <DisplayVersion>V21</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V21</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V21</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>Tech WebApplication</DisplayName>
+        <DisplayVersion>V21</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Basic/Comfort/Advanced</DisplayName>
+        <DisplayVersion>V21</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V21</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Unified</DisplayName>
+        <DisplayVersion>V21</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <SW.Blocks.FB ID="0">
+    <AttributeList>
+      <AutoNumber>false</AutoNumber>
+      <Interface>
+        <Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+          <Section Name="Input">
+            <Member Name="使能" Datatype="Bool">
+              <Comment>
+                <MultiLanguageText Lang="zh-CN">使能流程控制FB，FALSE时不允许启动</MultiLanguageText>
+              </Comment>
+              <StartValue>1</StartValue>
+            </Member>
+            <Member Name="启动" Datatype="Bool">
+              <Comment>
+                <MultiLanguageText Lang="zh-CN">启动命令，条件满足时进入步骤1</MultiLanguageText>
+              </Comment>
+            </Member>
+            <Member Name="停止" Datatype="Bool">
+              <Comment>
+                <MultiLanguageText Lang="zh-CN">正常停止命令，停止运行并把当前步清零</MultiLanguageText>
+              </Comment>
+            </Member>
+            <Member Name="暂停" Datatype="Bool">
+              <Comment>
+                <MultiLanguageText Lang="zh-CN">暂停命令，保持当前步不继续推进</MultiLanguageText>
+              </Comment>
+            </Member>
+            <Member Name="复位" Datatype="Bool">
+              <Comment>
+                <MultiLanguageText Lang="zh-CN">无中止请求时，清除流程状态、故障和中断记录</MultiLanguageText>
+              </Comment>
+            </Member>
+            <Member Name="中止" Datatype="Bool">
+              <Comment>
+                <MultiLanguageText Lang="zh-CN">退出流程并清零当前步，保留故障与中断记录</MultiLanguageText>
+              </Comment>
+            </Member>
+            <Member Name="启动允许" Datatype="Bool">
+              <Comment>
+                <MultiLanguageText Lang="zh-CN">启动允许条件，例如安全、气压、伺服Ready等</MultiLanguageText>
+              </Comment>
+              <StartValue>1</StartValue>
+            </Member>
+            <Member Name="联锁正常" Datatype="Bool">
+              <Comment>
+                <MultiLanguageText Lang="zh-CN">运行中联锁正常，FALSE时触发故障</MultiLanguageText>
+              </Comment>
+              <StartValue>1</StartValue>
+            </Member>
+          </Section>
+          <Section Name="Output">
+            <Member Name="就绪" Datatype="Bool">
+              <Comment>
+                <MultiLanguageText Lang="zh-CN">启动已释放、许可有效、无运行、无故障、无中止</MultiLanguageText>
+              </Comment>
+            </Member>
+            <Member Name="运行中" Datatype="Bool">
+              <Comment>
+                <MultiLanguageText Lang="zh-CN">流程运行锁存状态</MultiLanguageText>
+              </Comment>
+            </Member>
+            <Member Name="完成" Datatype="Bool">
+              <Comment>
+                <MultiLanguageText Lang="zh-CN">正常完成时输出单扫描脉冲，可直接启动下一流程</MultiLanguageText>
+              </Comment>
+            </Member>
+            <Member Name="故障" Datatype="Bool">
+              <Comment>
+                <MultiLanguageText Lang="zh-CN">流程异常停止，需要复位清除</MultiLanguageText>
+              </Comment>
+            </Member>
+            <Member Name="已暂停" Datatype="Bool">
+              <Comment>
+                <MultiLanguageText Lang="zh-CN">暂停输入撤销后从原步继续</MultiLanguageText>
+              </Comment>
+            </Member>
+            <Member Name="当前步" Datatype="Int">
+              <Comment>
+                <MultiLanguageText Lang="zh-CN">当前流程步骤号，流程段直接MOVE维护</MultiLanguageText>
+              </Comment>
+            </Member>
+            <Member Name="故障代码" Datatype="Word">
+              <Comment>
+                <MultiLanguageText Lang="zh-CN">故障代码，257表示运行中联锁断开</MultiLanguageText>
+              </Comment>
+            </Member>
+            <Member Name="中断步" Datatype="Int">
+              <Comment>
+                <MultiLanguageText Lang="zh-CN">最近一次运行中停止、中止或联锁断开前的步号，保持到复位或下次中断</MultiLanguageText>
+              </Comment>
+            </Member>
+          </Section>
+          <Section Name="InOut" />
+          <Section Name="Static">
+            <Member Name="启动边沿" Datatype="Bool">
+              <Comment>
+                <MultiLanguageText Lang="zh-CN">SCL条件段中记录启动命令上一扫描周期状态</MultiLanguageText>
+              </Comment>
+            </Member>
+            <Member Name="完成边沿" Datatype="Bool">
+              <Comment>
+                <MultiLanguageText Lang="zh-CN">完成P上升沿线圈的边沿存储位</MultiLanguageText>
+              </Comment>
+            </Member>
+            <Member Name="执行条件" Datatype="Bool">
+              <Comment>
+                <MultiLanguageText Lang="zh-CN">运行中和未暂停映射给执行条件</MultiLanguageText>
+              </Comment>
+            </Member>
+            <Member Name="IEC_Timer_0_Instance" Datatype="TON_TIME" Version="1.0" />
+            <Member Name="IEC_Timer_0_Instance_1" Datatype="TON_TIME" Version="1.0" />
+          </Section>
+          <Section Name="Temp" />
+          <Section Name="Constant" />
+        </Sections>
+      </Interface>
+      <MemoryLayout>Optimized</MemoryLayout>
+      <MemoryReserve>100</MemoryReserve>
+      <Name>FlowControl_SCL</Name>
+      <Namespace />
+      <Number>2101</Number>
+      <ProgrammingLanguage>LAD</ProgrammingLanguage>
+      <SetENOAutomatically>false</SetENOAutomatically>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <SW.Blocks.CompileUnit ID="3" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <StructuredText xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/StructuredText/v4">
+              <Token Text="IF" UId="21" />
+              <Blank UId="22" />
+              <Access Scope="LocalVariable" UId="23">
+                <Symbol UId="24">
+                  <Component Name="运行中" UId="25" />
+                </Symbol>
+              </Access>
+              <Blank UId="26" />
+              <Token Text="AND" UId="27" />
+              <Blank UId="28" />
+              <Token Text="(" UId="29" />
+              <Access Scope="LocalVariable" UId="30">
+                <Symbol UId="31">
+                  <Component Name="停止" UId="32" />
+                </Symbol>
+              </Access>
+              <Blank UId="33" />
+              <Token Text="OR" UId="34" />
+              <Blank UId="35" />
+              <Access Scope="LocalVariable" UId="36">
+                <Symbol UId="37">
+                  <Component Name="中止" UId="38" />
+                </Symbol>
+              </Access>
+              <Blank UId="39" />
+              <Token Text="OR" UId="40" />
+              <Blank UId="41" />
+              <Token Text="NOT" UId="42" />
+              <Blank UId="43" />
+              <Access Scope="LocalVariable" UId="44">
+                <Symbol UId="45">
+                  <Component Name="联锁正常" UId="46" />
+                </Symbol>
+              </Access>
+              <Token Text=")" UId="47" />
+              <Blank UId="48" />
+              <Token Text="THEN" UId="49" />
+              <NewLine UId="50" />
+              <Blank Num="4" UId="51" />
+              <Access Scope="LocalVariable" UId="52">
+                <Symbol UId="53">
+                  <Component Name="中断步" UId="54" />
+                </Symbol>
+              </Access>
+              <Blank UId="55" />
+              <Token Text=":=" UId="56" />
+              <Blank UId="57" />
+              <Access Scope="LocalVariable" UId="58">
+                <Symbol UId="59">
+                  <Component Name="当前步" UId="60" />
+                </Symbol>
+              </Access>
+              <Token Text=";" UId="61" />
+              <NewLine UId="62" />
+              <Token Text="END_IF" UId="63" />
+              <Token Text=";" UId="64" />
+              <NewLine UId="65" />
+              <Token Text="IF" UId="66" />
+              <Blank UId="67" />
+              <Access Scope="LocalVariable" UId="68">
+                <Symbol UId="69">
+                  <Component Name="运行中" UId="70" />
+                </Symbol>
+              </Access>
+              <Blank UId="71" />
+              <Token Text="AND" UId="72" />
+              <Blank UId="73" />
+              <Token Text="NOT" UId="74" />
+              <Blank UId="75" />
+              <Access Scope="LocalVariable" UId="76">
+                <Symbol UId="77">
+                  <Component Name="联锁正常" UId="78" />
+                </Symbol>
+              </Access>
+              <Blank UId="79" />
+              <Token Text="THEN" UId="80" />
+              <NewLine UId="81" />
+              <Blank Num="4" UId="82" />
+              <Access Scope="LocalVariable" UId="83">
+                <Symbol UId="84">
+                  <Component Name="故障" UId="85" />
+                </Symbol>
+              </Access>
+              <Blank UId="86" />
+              <Token Text=":=" UId="87" />
+              <Blank UId="88" />
+              <Access Scope="LiteralConstant" UId="89">
+                <Constant UId="90">
+                  <ConstantValue UId="92">TRUE</ConstantValue>
+                </Constant>
+              </Access>
+              <Token Text=";" UId="93" />
+              <NewLine UId="94" />
+              <Blank Num="4" UId="95" />
+              <Access Scope="LocalVariable" UId="96">
+                <Symbol UId="97">
+                  <Component Name="运行中" UId="98" />
+                </Symbol>
+              </Access>
+              <Blank UId="99" />
+              <Token Text=":=" UId="100" />
+              <Blank UId="101" />
+              <Access Scope="LiteralConstant" UId="102">
+                <Constant UId="103">
+                  <ConstantValue UId="105">FALSE</ConstantValue>
+                </Constant>
+              </Access>
+              <Token Text=";" UId="106" />
+              <NewLine UId="107" />
+              <Blank Num="4" UId="108" />
+              <Access Scope="LocalVariable" UId="109">
+                <Symbol UId="110">
+                  <Component Name="故障代码" UId="111" />
+                </Symbol>
+              </Access>
+              <Blank UId="112" />
+              <Token Text=":=" UId="113" />
+              <Blank UId="114" />
+              <Access Scope="TypedConstant" UId="115">
+                <Constant UId="116">
+                  <ConstantValue UId="117">W#16#0101</ConstantValue>
+                </Constant>
+              </Access>
+              <Token Text=";" UId="118" />
+              <NewLine UId="119" />
+              <Token Text="END_IF" UId="120" />
+              <Token Text=";" UId="121" />
+              <NewLine UId="122" />
+              <Token Text="IF" UId="123" />
+              <Blank UId="124" />
+              <Access Scope="LocalVariable" UId="125">
+                <Symbol UId="126">
+                  <Component Name="停止" UId="127" />
+                </Symbol>
+              </Access>
+              <Blank UId="128" />
+              <Token Text="OR" UId="129" />
+              <Blank UId="130" />
+              <Access Scope="LocalVariable" UId="131">
+                <Symbol UId="132">
+                  <Component Name="中止" UId="133" />
+                </Symbol>
+              </Access>
+              <Blank UId="134" />
+              <Token Text="THEN" UId="135" />
+              <NewLine UId="136" />
+              <Blank Num="4" UId="137" />
+              <Access Scope="LocalVariable" UId="138">
+                <Symbol UId="139">
+                  <Component Name="运行中" UId="140" />
+                </Symbol>
+              </Access>
+              <Blank UId="141" />
+              <Token Text=":=" UId="142" />
+              <Blank UId="143" />
+              <Access Scope="LiteralConstant" UId="144">
+                <Constant UId="145">
+                  <ConstantValue UId="147">FALSE</ConstantValue>
+                </Constant>
+              </Access>
+              <Token Text=";" UId="148" />
+              <NewLine UId="149" />
+              <Blank Num="4" UId="150" />
+              <Access Scope="LocalVariable" UId="151">
+                <Symbol UId="152">
+                  <Component Name="当前步" UId="153" />
+                </Symbol>
+              </Access>
+              <Blank UId="154" />
+              <Token Text=":=" UId="155" />
+              <Blank UId="156" />
+              <Access Scope="LiteralConstant" UId="157">
+                <Constant UId="158">
+                  <ConstantValue UId="160">0</ConstantValue>
+                </Constant>
+              </Access>
+              <Token Text=";" UId="161" />
+              <NewLine UId="162" />
+              <Token Text="END_IF" UId="163" />
+              <Token Text=";" UId="164" />
+              <NewLine UId="165" />
+              <Token Text="IF" UId="166" />
+              <Blank UId="167" />
+              <Access Scope="LocalVariable" UId="168">
+                <Symbol UId="169">
+                  <Component Name="复位" UId="170" />
+                </Symbol>
+              </Access>
+              <Blank UId="171" />
+              <Token Text="AND" UId="172" />
+              <Blank UId="173" />
+              <Token Text="NOT" UId="174" />
+              <Blank UId="175" />
+              <Access Scope="LocalVariable" UId="176">
+                <Symbol UId="177">
+                  <Component Name="中止" UId="178" />
+                </Symbol>
+              </Access>
+              <Blank UId="179" />
+              <Token Text="THEN" UId="180" />
+              <NewLine UId="181" />
+              <Blank Num="4" UId="182" />
+              <Access Scope="LocalVariable" UId="183">
+                <Symbol UId="184">
+                  <Component Name="运行中" UId="185" />
+                </Symbol>
+              </Access>
+              <Blank UId="186" />
+              <Token Text=":=" UId="187" />
+              <Blank UId="188" />
+              <Access Scope="LiteralConstant" UId="189">
+                <Constant UId="190">
+                  <ConstantValue UId="192">FALSE</ConstantValue>
+                </Constant>
+              </Access>
+              <Token Text=";" UId="193" />
+              <NewLine UId="194" />
+              <Blank Num="4" UId="195" />
+              <Access Scope="LocalVariable" UId="196">
+                <Symbol UId="197">
+                  <Component Name="故障" UId="198" />
+                </Symbol>
+              </Access>
+              <Blank UId="199" />
+              <Token Text=":=" UId="200" />
+              <Blank UId="201" />
+              <Access Scope="LiteralConstant" UId="202">
+                <Constant UId="203">
+                  <ConstantValue UId="205">FALSE</ConstantValue>
+                </Constant>
+              </Access>
+              <Token Text=";" UId="206" />
+              <NewLine UId="207" />
+              <Blank Num="4" UId="208" />
+              <Access Scope="LocalVariable" UId="209">
+                <Symbol UId="210">
+                  <Component Name="当前步" UId="211" />
+                </Symbol>
+              </Access>
+              <Blank UId="212" />
+              <Token Text=":=" UId="213" />
+              <Blank UId="214" />
+              <Access Scope="LiteralConstant" UId="215">
+                <Constant UId="216">
+                  <ConstantValue UId="218">0</ConstantValue>
+                </Constant>
+              </Access>
+              <Token Text=";" UId="219" />
+              <NewLine UId="220" />
+              <Blank Num="4" UId="221" />
+              <Access Scope="LocalVariable" UId="222">
+                <Symbol UId="223">
+                  <Component Name="故障代码" UId="224" />
+                </Symbol>
+              </Access>
+              <Blank UId="225" />
+              <Token Text=":=" UId="226" />
+              <Blank UId="227" />
+              <Access Scope="TypedConstant" UId="228">
+                <Constant UId="229">
+                  <ConstantValue UId="230">W#16#0000</ConstantValue>
+                </Constant>
+              </Access>
+              <Token Text=";" UId="231" />
+              <NewLine UId="232" />
+              <Blank Num="4" UId="233" />
+              <Access Scope="LocalVariable" UId="234">
+                <Symbol UId="235">
+                  <Component Name="中断步" UId="236" />
+                </Symbol>
+              </Access>
+              <Blank UId="237" />
+              <Token Text=":=" UId="238" />
+              <Blank UId="239" />
+              <Access Scope="LiteralConstant" UId="240">
+                <Constant UId="241">
+                  <ConstantValue UId="243">0</ConstantValue>
+                </Constant>
+              </Access>
+              <Token Text=";" UId="244" />
+              <NewLine UId="245" />
+              <Token Text="END_IF" UId="246" />
+              <Token Text=";" UId="247" />
+              <NewLine UId="248" />
+              <Token Text="IF" UId="249" />
+              <Blank UId="250" />
+              <Access Scope="LocalVariable" UId="251">
+                <Symbol UId="252">
+                  <Component Name="使能" UId="253" />
+                </Symbol>
+              </Access>
+              <Blank UId="254" />
+              <Token Text="AND" UId="255" />
+              <Blank UId="256" />
+              <Access Scope="LocalVariable" UId="257">
+                <Symbol UId="258">
+                  <Component Name="启动" UId="259" />
+                </Symbol>
+              </Access>
+              <Blank UId="260" />
+              <Token Text="AND" UId="261" />
+              <Blank UId="262" />
+              <Token Text="NOT" UId="263" />
+              <Blank UId="264" />
+              <Access Scope="LocalVariable" UId="265">
+                <Symbol UId="266">
+                  <Component Name="启动边沿" UId="267" />
+                </Symbol>
+              </Access>
+              <Blank UId="268" />
+              <Token Text="AND" UId="269" />
+              <Blank UId="270" />
+              <Access Scope="LocalVariable" UId="271">
+                <Symbol UId="272">
+                  <Component Name="启动允许" UId="273" />
+                </Symbol>
+              </Access>
+              <Blank UId="274" />
+              <Token Text="AND" UId="275" />
+              <Blank UId="276" />
+              <Access Scope="LocalVariable" UId="277">
+                <Symbol UId="278">
+                  <Component Name="联锁正常" UId="279" />
+                </Symbol>
+              </Access>
+              <NewLine UId="280" />
+              <Blank Num="3" UId="281" />
+              <Token Text="AND" UId="282" />
+              <Blank UId="283" />
+              <Token Text="NOT" UId="284" />
+              <Blank UId="285" />
+              <Access Scope="LocalVariable" UId="286">
+                <Symbol UId="287">
+                  <Component Name="运行中" UId="288" />
+                </Symbol>
+              </Access>
+              <Blank UId="289" />
+              <Token Text="AND" UId="290" />
+              <Blank UId="291" />
+              <Token Text="NOT" UId="292" />
+              <Blank UId="293" />
+              <Access Scope="LocalVariable" UId="294">
+                <Symbol UId="295">
+                  <Component Name="故障" UId="296" />
+                </Symbol>
+              </Access>
+              <Blank UId="297" />
+              <Token Text="AND" UId="298" />
+              <Blank UId="299" />
+              <Token Text="NOT" UId="300" />
+              <Blank UId="301" />
+              <Access Scope="LocalVariable" UId="302">
+                <Symbol UId="303">
+                  <Component Name="复位" UId="304" />
+                </Symbol>
+              </Access>
+              <Blank UId="305" />
+              <Token Text="AND" UId="306" />
+              <Blank UId="307" />
+              <Token Text="NOT" UId="308" />
+              <Blank UId="309" />
+              <Access Scope="LocalVariable" UId="310">
+                <Symbol UId="311">
+                  <Component Name="中止" UId="312" />
+                </Symbol>
+              </Access>
+              <Blank UId="313" />
+              <Token Text="AND" UId="314" />
+              <Blank UId="315" />
+              <Token Text="NOT" UId="316" />
+              <Blank UId="317" />
+              <Access Scope="LocalVariable" UId="318">
+                <Symbol UId="319">
+                  <Component Name="停止" UId="320" />
+                </Symbol>
+              </Access>
+              <Blank UId="321" />
+              <Token Text="THEN" UId="322" />
+              <NewLine UId="323" />
+              <Blank Num="4" UId="324" />
+              <Access Scope="LocalVariable" UId="325">
+                <Symbol UId="326">
+                  <Component Name="运行中" UId="327" />
+                </Symbol>
+              </Access>
+              <Blank UId="328" />
+              <Token Text=":=" UId="329" />
+              <Blank UId="330" />
+              <Access Scope="LiteralConstant" UId="331">
+                <Constant UId="332">
+                  <ConstantValue UId="334">TRUE</ConstantValue>
+                </Constant>
+              </Access>
+              <Token Text=";" UId="335" />
+              <NewLine UId="336" />
+              <Blank Num="4" UId="337" />
+              <Access Scope="LocalVariable" UId="338">
+                <Symbol UId="339">
+                  <Component Name="完成" UId="340" />
+                </Symbol>
+              </Access>
+              <Blank UId="341" />
+              <Token Text=":=" UId="342" />
+              <Blank UId="343" />
+              <Access Scope="LiteralConstant" UId="344">
+                <Constant UId="345">
+                  <ConstantValue UId="347">FALSE</ConstantValue>
+                </Constant>
+              </Access>
+              <Token Text=";" UId="348" />
+              <NewLine UId="349" />
+              <Blank Num="4" UId="350" />
+              <Access Scope="LocalVariable" UId="351">
+                <Symbol UId="352">
+                  <Component Name="当前步" UId="353" />
+                </Symbol>
+              </Access>
+              <Blank UId="354" />
+              <Token Text=":=" UId="355" />
+              <Blank UId="356" />
+              <Access Scope="LiteralConstant" UId="357">
+                <Constant UId="358">
+                  <ConstantValue UId="360">1</ConstantValue>
+                </Constant>
+              </Access>
+              <Token Text=";" UId="361" />
+              <NewLine UId="362" />
+              <Token Text="END_IF" UId="363" />
+              <Token Text=";" UId="364" />
+              <NewLine UId="365" />
+              <Access Scope="LocalVariable" UId="366">
+                <Symbol UId="367">
+                  <Component Name="已暂停" UId="368" />
+                </Symbol>
+              </Access>
+              <Blank UId="369" />
+              <Token Text=":=" UId="370" />
+              <Blank UId="371" />
+              <Access Scope="LocalVariable" UId="372">
+                <Symbol UId="373">
+                  <Component Name="运行中" UId="374" />
+                </Symbol>
+              </Access>
+              <Blank UId="375" />
+              <Token Text="AND" UId="376" />
+              <Blank UId="377" />
+              <Access Scope="LocalVariable" UId="378">
+                <Symbol UId="379">
+                  <Component Name="暂停" UId="380" />
+                </Symbol>
+              </Access>
+              <Token Text=";" UId="381" />
+              <NewLine UId="382" />
+              <Access Scope="LocalVariable" UId="383">
+                <Symbol UId="384">
+                  <Component Name="就绪" UId="385" />
+                </Symbol>
+              </Access>
+              <Blank UId="386" />
+              <Token Text=":=" UId="387" />
+              <Blank UId="388" />
+              <Access Scope="LocalVariable" UId="389">
+                <Symbol UId="390">
+                  <Component Name="使能" UId="391" />
+                </Symbol>
+              </Access>
+              <Blank UId="392" />
+              <Token Text="AND" UId="393" />
+              <Blank UId="394" />
+              <Token Text="NOT" UId="395" />
+              <Blank UId="396" />
+              <Access Scope="LocalVariable" UId="397">
+                <Symbol UId="398">
+                  <Component Name="启动" UId="399" />
+                </Symbol>
+              </Access>
+              <Blank UId="400" />
+              <Token Text="AND" UId="401" />
+              <Blank UId="402" />
+              <Access Scope="LocalVariable" UId="403">
+                <Symbol UId="404">
+                  <Component Name="启动允许" UId="405" />
+                </Symbol>
+              </Access>
+              <Blank UId="406" />
+              <Token Text="AND" UId="407" />
+              <Blank UId="408" />
+              <Access Scope="LocalVariable" UId="409">
+                <Symbol UId="410">
+                  <Component Name="联锁正常" UId="411" />
+                </Symbol>
+              </Access>
+              <Blank UId="412" />
+              <Token Text="AND" UId="413" />
+              <Blank UId="414" />
+              <Token Text="NOT" UId="415" />
+              <Blank UId="416" />
+              <Access Scope="LocalVariable" UId="417">
+                <Symbol UId="418">
+                  <Component Name="运行中" UId="419" />
+                </Symbol>
+              </Access>
+              <Blank UId="420" />
+              <Token Text="AND" UId="421" />
+              <Blank UId="422" />
+              <Token Text="NOT" UId="423" />
+              <Blank UId="424" />
+              <Access Scope="LocalVariable" UId="425">
+                <Symbol UId="426">
+                  <Component Name="故障" UId="427" />
+                </Symbol>
+              </Access>
+              <Blank UId="428" />
+              <Token Text="AND" UId="429" />
+              <Blank UId="430" />
+              <Token Text="NOT" UId="431" />
+              <Blank UId="432" />
+              <Access Scope="LocalVariable" UId="433">
+                <Symbol UId="434">
+                  <Component Name="中止" UId="435" />
+                </Symbol>
+              </Access>
+              <Token Text=";" UId="436" />
+              <NewLine UId="437" />
+              <Access Scope="LocalVariable" UId="438">
+                <Symbol UId="439">
+                  <Component Name="执行条件" UId="440" />
+                </Symbol>
+              </Access>
+              <Blank UId="441" />
+              <Token Text=":=" UId="442" />
+              <Blank UId="443" />
+              <Access Scope="LocalVariable" UId="444">
+                <Symbol UId="445">
+                  <Component Name="运行中" UId="446" />
+                </Symbol>
+              </Access>
+              <Blank UId="447" />
+              <Token Text="AND" UId="448" />
+              <Blank UId="449" />
+              <Token Text="NOT" UId="450" />
+              <Blank UId="451" />
+              <Access Scope="LocalVariable" UId="452">
+                <Symbol UId="453">
+                  <Component Name="已暂停" UId="454" />
+                </Symbol>
+              </Access>
+              <Token Text=";" UId="455" />
+              <NewLine UId="456" />
+              <Access Scope="LocalVariable" UId="457">
+                <Symbol UId="458">
+                  <Component Name="启动边沿" UId="459" />
+                </Symbol>
+              </Access>
+              <Blank UId="460" />
+              <Token Text=":=" UId="461" />
+              <Blank UId="462" />
+              <Access Scope="LocalVariable" UId="463">
+                <Symbol UId="464">
+                  <Component Name="启动" UId="465" />
+                </Symbol>
+              </Access>
+              <Token Text=";" UId="466" />
+            </StructuredText>
+          </NetworkSource>
+          <ProgrammingLanguage>SCL</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="4" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="5" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="6" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="7" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>v0.1.4 · 命令、联锁及流程反馈</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="8" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+              <Parts>
+                <Access Scope="LocalVariable" UId="21">
+                  <Symbol>
+                    <Component Name="执行条件" />
+                  </Symbol>
+                </Access>
+                <Access Scope="LocalVariable" UId="22">
+                  <Symbol>
+                    <Component Name="当前步" />
+                  </Symbol>
+                </Access>
+                <Access Scope="LiteralConstant" UId="23">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>1</ConstantValue>
+                  </Constant>
+                </Access>
+                <Access Scope="TypedConstant" UId="24">
+                  <Constant>
+                    <ConstantValue>T#5s</ConstantValue>
+                  </Constant>
+                </Access>
+                <Access Scope="LiteralConstant" UId="25">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>2</ConstantValue>
+                  </Constant>
+                </Access>
+                <Access Scope="LocalVariable" UId="26">
+                  <Symbol>
+                    <Component Name="当前步" />
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="27" />
+                <Part Name="Eq" UId="28">
+                  <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+                </Part>
+                <Part Name="TON" Version="1.0" UId="29">
+                  <Instance Scope="LocalVariable" UId="30">
+                    <Component Name="IEC_Timer_0_Instance" />
+                  </Instance>
+                  <TemplateValue Name="time_type" Type="Type">Time</TemplateValue>
+                </Part>
+                <Part Name="Move" UId="31" DisabledENO="false">
+                  <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+                </Part>
+              </Parts>
+              <Wires>
+                <Wire UId="33">
+                  <Powerrail />
+                  <NameCon UId="27" Name="in" />
+                </Wire>
+                <Wire UId="34">
+                  <IdentCon UId="21" />
+                  <NameCon UId="27" Name="operand" />
+                </Wire>
+                <Wire UId="35">
+                  <NameCon UId="27" Name="out" />
+                  <NameCon UId="28" Name="pre" />
+                </Wire>
+                <Wire UId="36">
+                  <IdentCon UId="22" />
+                  <NameCon UId="28" Name="in1" />
+                </Wire>
+                <Wire UId="37">
+                  <IdentCon UId="23" />
+                  <NameCon UId="28" Name="in2" />
+                </Wire>
+                <Wire UId="38">
+                  <NameCon UId="28" Name="out" />
+                  <NameCon UId="29" Name="IN" />
+                </Wire>
+                <Wire UId="39">
+                  <IdentCon UId="24" />
+                  <NameCon UId="29" Name="PT" />
+                </Wire>
+                <Wire UId="40">
+                  <NameCon UId="29" Name="ET" />
+                  <OpenCon UId="32" />
+                </Wire>
+                <Wire UId="41">
+                  <NameCon UId="29" Name="Q" />
+                  <NameCon UId="31" Name="en" />
+                </Wire>
+                <Wire UId="42">
+                  <IdentCon UId="25" />
+                  <NameCon UId="31" Name="in" />
+                </Wire>
+                <Wire UId="43">
+                  <NameCon UId="31" Name="out1" />
+                  <IdentCon UId="26" />
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="9" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="A" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>当前步等于1且未暂停时，TON计时5秒，计时完成后MOVE 2进入下一步。</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="B" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="C" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>步骤1程序段</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="D" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+              <Parts>
+                <Access Scope="LocalVariable" UId="21">
+                  <Symbol>
+                    <Component Name="执行条件" />
+                  </Symbol>
+                </Access>
+                <Access Scope="LocalVariable" UId="22">
+                  <Symbol>
+                    <Component Name="当前步" />
+                  </Symbol>
+                </Access>
+                <Access Scope="LiteralConstant" UId="23">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>2</ConstantValue>
+                  </Constant>
+                </Access>
+                <Access Scope="TypedConstant" UId="24">
+                  <Constant>
+                    <ConstantValue>T#5s</ConstantValue>
+                  </Constant>
+                </Access>
+                <Access Scope="LiteralConstant" UId="25">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>1000</ConstantValue>
+                  </Constant>
+                </Access>
+                <Access Scope="LocalVariable" UId="26">
+                  <Symbol>
+                    <Component Name="当前步" />
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="27" />
+                <Part Name="Eq" UId="28">
+                  <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+                </Part>
+                <Part Name="TON" Version="1.0" UId="29">
+                  <Instance Scope="LocalVariable" UId="30">
+                    <Component Name="IEC_Timer_0_Instance_1" />
+                  </Instance>
+                  <TemplateValue Name="time_type" Type="Type">Time</TemplateValue>
+                </Part>
+                <Part Name="Move" UId="31" DisabledENO="false">
+                  <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+                </Part>
+              </Parts>
+              <Wires>
+                <Wire UId="33">
+                  <Powerrail />
+                  <NameCon UId="27" Name="in" />
+                </Wire>
+                <Wire UId="34">
+                  <IdentCon UId="21" />
+                  <NameCon UId="27" Name="operand" />
+                </Wire>
+                <Wire UId="35">
+                  <NameCon UId="27" Name="out" />
+                  <NameCon UId="28" Name="pre" />
+                </Wire>
+                <Wire UId="36">
+                  <IdentCon UId="22" />
+                  <NameCon UId="28" Name="in1" />
+                </Wire>
+                <Wire UId="37">
+                  <IdentCon UId="23" />
+                  <NameCon UId="28" Name="in2" />
+                </Wire>
+                <Wire UId="38">
+                  <NameCon UId="28" Name="out" />
+                  <NameCon UId="29" Name="IN" />
+                </Wire>
+                <Wire UId="39">
+                  <IdentCon UId="24" />
+                  <NameCon UId="29" Name="PT" />
+                </Wire>
+                <Wire UId="40">
+                  <NameCon UId="29" Name="ET" />
+                  <OpenCon UId="32" />
+                </Wire>
+                <Wire UId="41">
+                  <NameCon UId="29" Name="Q" />
+                  <NameCon UId="31" Name="en" />
+                </Wire>
+                <Wire UId="42">
+                  <IdentCon UId="25" />
+                  <NameCon UId="31" Name="in" />
+                </Wire>
+                <Wire UId="43">
+                  <NameCon UId="31" Name="out1" />
+                  <IdentCon UId="26" />
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="E" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="F" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>当前步等于2且未暂停时，TON计时5秒，计时完成后MOVE 1000进入下一步。</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="10" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="11" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>步骤2程序段</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="12" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+              <Parts>
+                <Access Scope="LocalVariable" UId="21">
+                  <Symbol>
+                    <Component Name="执行条件" />
+                  </Symbol>
+                </Access>
+                <Access Scope="LocalVariable" UId="22">
+                  <Symbol>
+                    <Component Name="当前步" />
+                  </Symbol>
+                </Access>
+                <Access Scope="LiteralConstant" UId="23">
+                  <Constant>
+                    <ConstantType>Int</ConstantType>
+                    <ConstantValue>1000</ConstantValue>
+                  </Constant>
+                </Access>
+                <Access Scope="LocalVariable" UId="24">
+                  <Symbol>
+                    <Component Name="完成" />
+                  </Symbol>
+                </Access>
+                <Access Scope="LocalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="完成边沿" />
+                  </Symbol>
+                </Access>
+                <Access Scope="LocalVariable" UId="26">
+                  <Symbol>
+                    <Component Name="运行中" />
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="27" />
+                <Part Name="Eq" UId="28">
+                  <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+                </Part>
+                <Part Name="PCoil" UId="29" />
+                <Part Name="RCoil" UId="30" />
+              </Parts>
+              <Wires>
+                <Wire UId="31">
+                  <Powerrail />
+                  <NameCon UId="27" Name="in" />
+                </Wire>
+                <Wire UId="32">
+                  <IdentCon UId="21" />
+                  <NameCon UId="27" Name="operand" />
+                </Wire>
+                <Wire UId="33">
+                  <NameCon UId="27" Name="out" />
+                  <NameCon UId="28" Name="pre" />
+                </Wire>
+                <Wire UId="34">
+                  <IdentCon UId="22" />
+                  <NameCon UId="28" Name="in1" />
+                </Wire>
+                <Wire UId="35">
+                  <IdentCon UId="23" />
+                  <NameCon UId="28" Name="in2" />
+                </Wire>
+                <Wire UId="36">
+                  <IdentCon UId="24" />
+                  <NameCon UId="29" Name="operand" />
+                </Wire>
+                <Wire UId="37">
+                  <IdentCon UId="25" />
+                  <NameCon UId="29" Name="bit" />
+                </Wire>
+                <Wire UId="38">
+                  <IdentCon UId="26" />
+                  <NameCon UId="30" Name="operand" />
+                </Wire>
+                <Wire UId="39">
+                  <NameCon UId="28" Name="out" />
+                  <NameCon UId="29" Name="in" />
+                  <NameCon UId="30" Name="in" />
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="13" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="14" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>当前步等于1000时，用P上升沿线圈输出完成，并复位运行中。</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="15" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="16" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>末步输出完成脉冲</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <MultilingualText ID="17" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="18" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.FB>
+</Document>
