@@ -25,6 +25,14 @@ FlowControl chains sequential processes using a one-scan completion pulse. Versi
 
 **升级与验证**　v0.1.3 的原有输入、输出和 UDT 成员顺序保留。更新实例 DB 后请重新编译，并核对使用固定地址的变量和数组步长。从归档还原后，S7-1200、S7-1200 G2、S7-1500 的 PLC 软件均编译通过，错误和警告均为 0。未做 PLCSIM 或实机验证。
 
+## FlowControl + Siemens PackML
+
+[下载组合包](integrations/FlowControl-PackML/FlowControl-v0.1.4-PackML.zip) · [查看接线示例与使用条款](integrations/FlowControl-PackML/README.md)
+
+以机器人上料和工位加工为例，LPMLV2022 管理整站模式与状态，FlowControl 用单扫描完成脉冲串联两个流程。组合包包含 FlowControl v0.1.4 的 V21 归档和 Siemens LPMLV2022 V1.0.0 的完整 V15.1 目录。请先升级西门子库的副本。三种 PLC 的编译结果仅覆盖 FlowControl，两个库尚未联合验证。
+
+The bundle includes the original Siemens LPMLV2022 library for use with FlowControl. Siemens terms apply separately to the third-party example. See the [integration notes](integrations/FlowControl-PackML/README.md).
+
 ## Contents
 
 ```text
@@ -49,6 +57,11 @@ blocks/
   udt/
     UDT_FlowControl/
     UDT_MotionControl/
+
+integrations/
+  FlowControl-PackML/
+    FlowControl-v0.1.4-PackML.zip
+    README.md
 
 libraries/
   FlowControl/
@@ -95,7 +108,7 @@ PLC data type source files used by the libraries.
 
 ## Notes
 
-- The libraries are intended for TIA Portal V21.
+- The native libraries target TIA Portal V21. The bundled Siemens example retains its original V15.1 format.
 - `FlowControl` now includes base, `v0.1.1`, `v0.1.2`, `v0.1.3`, and [`v0.1.4`](docs/FlowControl-v0.1.4.md) exports.
 - `MotionControl` now includes base and `v0.1.1` exports.
 - `SingleSolCyl` has archive, expanded library, and LAD/SCL XML block exports.

@@ -1,5 +1,10 @@
 # Changelog
 
+## FlowControl and PackML integration
+
+- Added a [combined package](integrations/FlowControl-PackML/FlowControl-v0.1.4-PackML.zip) with FlowControl v0.1.4 and Siemens LPMLV2022 V1.0.0. All nine original Siemens files were verified byte for byte.
+- The [wiring example](integrations/FlowControl-PackML/README.md) distinguishes a process completion pulse from PackML state completion. The Siemens library retains its V15.1 format and separate terms. Joint compilation and runtime tests are pending.
+
 ## FlowControl v0.1.4
 
 [Global library](archives/FlowControl/FlowControl-v0.1.4.zal21) · [Migration guide and test record](docs/FlowControl-v0.1.4.md)
